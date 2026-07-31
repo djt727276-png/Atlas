@@ -1,0 +1,52 @@
+.connection {
+  width: 100%;
+  max-width: 40rem;
+
+  &__success {
+    background: var(--atlas-surface);
+    border: 1px solid var(--atlas-border);
+    border-radius: var(--atlas-radius);
+    padding: var(--atlas-space-5);
+  }
+
+  &__heading {
+    margin: 0 0 var(--atlas-space-2);
+    font-size: 1.15rem;
+    color: var(--atlas-success);
+  }
+
+  &__summary {
+    margin: 0 0 var(--atlas-space-4);
+  }
+
+  &__users {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--atlas-space-2);
+  }
+
+  &__user {
+    display: flex;
+    flex-direction: column;
+    background: var(--atlas-surface-2);
+    border: 1px solid var(--atlas-border);
+    border-radius: var(--atlas-radius-sm);
+    padding: var(--atlas-space-3);
+  }
+
+  &__user-name { font-weight: 600; }
+
+  &__user-email {
+    color: var(--atlas-muted);
+    font-size: 0.85rem;
+    word-break: break-all;
+  }
+}
+
+@media (min-width: 34rem) {
+  .connection__users {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

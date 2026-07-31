@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "start": "tsx main.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.22.4"
+  }
+}

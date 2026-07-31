@@ -1,0 +1,40 @@
+.primary-nav {
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: var(--atlas-space-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--atlas-space-1);
+  }
+
+  &__link {
+    display: block;
+    padding: var(--atlas-space-3) var(--atlas-space-4);
+    border-radius: var(--atlas-radius-sm);
+    border-left: 3px solid transparent;
+    color: var(--atlas-muted);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      background: var(--atlas-surface-2);
+      color: var(--atlas-text);
+    }
+
+    /* Active state uses background + a left bar + weight, not colour alone. */
+    &--active {
+      background: var(--atlas-surface-2);
+      border-left-color: var(--atlas-primary);
+      color: var(--atlas-text);
+      font-weight: 700;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary-nav__link {
+    transition: none;
+  }
+}

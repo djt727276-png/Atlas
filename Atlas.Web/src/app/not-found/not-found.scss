@@ -1,0 +1,12 @@
+.not-found__home {
+  display: inline-block;
+  margin-top: var(--atlas-space-2);
+  color: var(--atlas-primary);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--atlas-primary-hover);
+    text-decoration: underline;
+  }
+}

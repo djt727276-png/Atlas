@@ -1,0 +1,34 @@
+<section class="connection" aria-live="polite" [attr.aria-busy]="status() === 'loading'">
+  @switch (status()) {
+    @case ('loading') {
+      <app-loading-indicator label="Connecting to the Atlas API…" />
+    }
+    @case ('empty') {
+      <app-empty-state
+        title="No users yet"
+        message="The Atlas API responded successfully, but no users are currently seeded."
+      />
+    }
+    @case ('error') {
+      @if (error(); as err) {
+        <app-error-state [error]="err" (retry)="retry()" />
+      }
+    }
+    @case ('success') {
+      <div class="connection__success">
+        <h2 class="connection__heading">Connected to Atlas</h2>
+        <p class="connection__summary">
+          Loaded <strong>{{ userCount() }}</strong> {{ userLabel() }} from the Atlas database.
+        </p>
+        <ul class="connection__users">
+          @for (user of users(); track user.id) {
+            <li class="connection__user">
+              <span class="connection__user-name">{{ user.fullName }}</span>
+              <span class="connection__user-email">{{ user.email }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  }
+</section>

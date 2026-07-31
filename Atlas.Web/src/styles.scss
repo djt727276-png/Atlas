@@ -1,0 +1,86 @@
+/* Atlas visual foundation — restrained design tokens. No UI framework. */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces & text */
+  --atlas-bg: #0f172a;
+  --atlas-surface: #1e293b;
+  --atlas-surface-2: #273449;
+  --atlas-text: #e2e8f0;
+  --atlas-muted: #94a3b8;
+  --atlas-border: #334155;
+
+  /* Brand & state */
+  --atlas-primary: #38bdf8;
+  --atlas-primary-hover: #0ea5e9;
+  --atlas-success: #4ade80;
+  --atlas-warning: #fbbf24;
+  --atlas-error: #f87171;
+
+  /* Focus */
+  --atlas-focus: #fbbf24;
+  --atlas-focus-width: 3px;
+
+  /* Spacing scale */
+  --atlas-space-1: 0.25rem;
+  --atlas-space-2: 0.5rem;
+  --atlas-space-3: 0.75rem;
+  --atlas-space-4: 1rem;
+  --atlas-space-5: 1.5rem;
+  --atlas-space-6: 2rem;
+
+  /* Radius */
+  --atlas-radius: 12px;
+  --atlas-radius-sm: 8px;
+
+  /* Shell dimensions */
+  --atlas-header-height: 4rem;
+  --atlas-sidebar-width: 16rem;
+  --atlas-content-max: 72rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--atlas-bg);
+  color: var(--atlas-text);
+  line-height: 1.5;
+}
+
+/* Never remove visible focus. */
+:focus-visible {
+  outline: var(--atlas-focus-width) solid var(--atlas-focus);
+  outline-offset: 2px;
+}
+
+/* Shared feature-page layout, used by every routed landing page. */
+.page {
+  padding: var(--atlas-space-6);
+  max-width: var(--atlas-content-max);
+}
+
+.page__header {
+  margin-bottom: var(--atlas-space-5);
+}
+
+.page__title {
+  margin: 0 0 var(--atlas-space-3);
+  font-size: 1.75rem;
+  color: var(--atlas-text);
+}
+
+.page__lead {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--atlas-muted);
+}

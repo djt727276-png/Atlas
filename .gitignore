@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Angular / build output
+Atlas.Web/dist/
+Atlas.Web/.angular/
+Atlas.Web/coverage/
+Atlas.Web/out-tsc/
+dist/
+out-tsc/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
